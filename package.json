@@ -1,7 +1,7 @@
 {
-  "name": "draft-preview",
-  "version": "1.1.0",
-  "description": "Zero-dependency CLI and GitHub Action for 0-SOL Solana devnet program deploys via 0tx.io/draft",
+  "name": "@x402solana/draft-preview",
+  "version": "1.1.0-clawd.1",
+  "description": "CLAWD fork of 0tx Draft: zero-dependency Solana devnet preview CLI with upload hash checks",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -13,6 +13,23 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/0sumTX/draft-preview.git"
+    "url": "https://github.com/Solizardking/draft-preview.git"
+  },
+  "files": [
+    "cli.mjs",
+    "lib.mjs",
+    "index.mjs",
+    "action.yml",
+    "SKILL.md",
+    "docs/X-Expected-Sha256.md",
+    "LICENSE-BOUNDARY.md"
+  ],
+  "scripts": {
+    "test": "node --check cli.mjs && node --check lib.mjs && node --check index.mjs && node --test lib.test.mjs",
+    "test:pack": "node scripts/test-pack.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
   }
 }

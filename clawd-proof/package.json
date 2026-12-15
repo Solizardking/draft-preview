@@ -1,0 +1,19 @@
+{
+  "name": "@x402solana/draft-proof",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CLAWD local noncommercial digest receipt utility",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "clawd-draft-proof": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "README.md",
+    "LICENSE"
+  ]
+}

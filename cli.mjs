@@ -31,6 +31,7 @@ Commands:
     --idl <path.json>       Upload Anchor/Codama IDL JSON after deploy
     --max-bytes <int>       Reserve size upper bound in bytes
     --pad                   Zero-pad .so to --max-bytes
+    --expected-sha256 <hex> Require the SHA-256 of the final upload bytes
   idl <path.json>           Upload Anchor/Codama IDL JSON to the active lease (hosted publicly with CORS)
   fund-tester <pubkey>      Send 0.1 devnet SOL to one test wallet per deployed lease (shares drip limits)
   extend                    Extend the active lease (up to 30 days from now)
@@ -107,14 +108,14 @@ async function main() {
     const binary = padBinary(readFileSync(soPath), { maxBytes, padToMaxBytes: Boolean(flags.pad) });
 
     console.log(`Uploading ${binary.length} bytes to ${apiUrl}...`);
-    const out = await uploadAndWait({ apiUrl, lease, binary });
+    const out = await uploadAndWait({ apiUrl, lease, binary, expectedSha256: flags["expected-sha256"] });
+    console.log(`Upload integrity: ${out.uploadVerification}`);
     const s = out.status;
     console.log(`\nStatus:       ${out.changed ? `deployed (${s.last_deploy_kind ?? "deploy"})` : "unchanged"}`);
     console.log(`Program ID:   ${lease.program_id}`);
     console.log(`Preview URL:  ${s.preview_url ?? `${apiUrl}/draft/p/${lease.program_id}`}`);
     console.log(`Explorer:     ${s.explorer ?? `https://explorer.solana.com/address/${lease.program_id}?cluster=devnet`}`);
     if (s.last_deploy_explorer) console.log(`Deploy Tx:    ${s.last_deploy_explorer}`);
-    console.log(`Binary hash:  ${out.binarySha256} (checked ${out.hashVerification === "upload+status" ? "on upload and after deploy" : "after deploy"})`);
     if (s.rent_fronted_sol) console.log(`Rent Fronted: ${s.rent_fronted_sol} devnet SOL (0 SOL paid by you)`);
     console.log(`Expires:      ${lease.expires_at}`);
     console.log(`Lease File:   ${leasePath} (keep out of git)`);
